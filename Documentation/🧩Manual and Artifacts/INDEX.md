@@ -8,5 +8,6 @@ How to use it and how it is built.
 | Page | What |
 |---|---|
 | [ARCHITECTURE.md](ARCHITECTURE.md) | Architecture — LIB.SNMP |
+| [INTERFACES.md](INTERFACES.md) | APK.plugin.protocol.SNMP — interfaces and deployment |
 | [SMOKE.md](SMOKE.md) | Smoke test — LIB.SNMP |
 <!-- /wiki:index -->
