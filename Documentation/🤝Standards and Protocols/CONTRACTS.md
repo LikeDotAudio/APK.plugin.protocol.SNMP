@@ -34,3 +34,26 @@ ITU-T X.690 section 8.19 (OID contents octets); SNMP lexicographic OID order (GE
 ## Self test
 
 Checks: `landing_spots_build`, `config_section_still_names_this_module`, `an_oid_with_a_bad_arc_is_refused_not_merged`.
+
+## More of the API
+
+| Item | Kept at |
+|---|---|
+| `Oid::len`, `is_empty`; `From<Vec<u32>>`, `From<&[u32]>`, `AsRef<[u32]>` | `SRC/src/oid.rs:92-98`, `:236-252` |
+| `OidError` message texts | `oid.rs:43-51` |
+| `longest_prefix` (ties keep the first candidate) | `oid.rs:139-150` |
+| `SnmpAgent` class and methods | `SRC/src/agent.rs:25-75`; module `:90-95` |
+| `agent::parse_oid`, `agent::format_oid` (always with a leading dot) | `agent.rs:81-88` |
+
+## BER rules
+
+`to_ber` puts the first two arcs in one sub-identifier (`40·a + b`). It does not check that the first arc is 0 to 2, or that the second arc is below 40 under arcs 0 and 1; such an OID does not come back the same (`oid.rs:156-169`). `from_ber` refuses an empty body, a truncated arc and an arc above 32 bits (`:174-208`).
+
+Key lines: section `[lib_snmp]` `SRC/config.ini:4`, `enabled` `:15`, `topic` `:20`.
+
+Crate `apkaudio-snmp` 2.0.0, edition 2024; `pyo3` 0.21.2 behind feature `python` (`SRC/Cargo.toml`).
+
+## Audit coverage
+
+Read completely: `SRC/Cargo.toml`, `SRC/config.ini`, `SRC/src/lib.rs`, `agent.rs`, `oid.rs`, `self_test.rs`, `.gitignore`.
+Not read: `README.md` and the other pages in `Documentation/`. The "Consumers" section names other repositories; this audit did not check it.
