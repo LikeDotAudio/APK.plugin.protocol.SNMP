@@ -6,8 +6,8 @@ SNMP helpers, as a Rust library: **the tree's one OID grammar** (`Oid` — stric
 |---|---|
 | **Recipe** | none — a library, not a container: it is linked into the binaries that use it |
 | **Source** | `SRC/` (this repository — https://github.com/LikeDotAudio/APK.plugin.protocol.SNMP.git) — crate `apkaudio-snmp` (opt-in feature `python`; nothing enables it) |
-| **Used by** | adoption pending: PLUGIN.SNMP (`schema.rs` string prefix tests) and PLUGIN.TRENDNET (`snmp.rs` `oid_from_dotted`/`encode_oid`/`read_oid`) — handoffs filed 2026-10-30. oaRustCore no longer mounts `snmp_agent`. A member of the plugin workspace; `enabled = false` on the bus until a process runs it |
-| **Workspace** | none of its own — builds standalone (`cargo test` in `SRC/`, SDK by tag `sdk-v0.7`); the DISCOVERY.Engine workspace reaches it through the link `SRC/members/LIB.SNMP` |
+| **Used by** | PLUGIN.SNMP (`schema.rs`) and PLUGIN.TRENDNET (`snmp.rs`) use `Oid`, by tag `snmp-v2.5.0`. oaRustCore no longer mounts `snmp_agent`. A member of the plugin workspace; `enabled = false` on the bus until a process runs it |
+| **Workspace** | none of its own — builds standalone (`cargo test` in `SRC/`, SDK by tag `sdk-v2.5`); the DISCOVERY.Engine workspace reaches it through the link `SRC/members/LIB.SNMP` |
 | **Family / Category** | LIBRARY — protocol helper; no MQTT client, no socket, no port |
 
 Was `APK:BareMetal/PLUGINS/PLUGIN:protocol:SNMP`.
@@ -56,3 +56,10 @@ Checked 2026-10-30: 13 passed + 1 doc test; `cargo check --features python` clea
 <!-- wiki:smoke -->
 **Smoke test** — ✅ PASS 1/1 since 2026-10-30 12:51 EDT — [results](Documentation/%F0%9F%A7%A9Manual%20and%20Artifacts/SMOKE.md)
 <!-- /wiki:smoke -->
+
+## Documentation
+
+- [Manual](Documentation/%F0%9F%A7%A9Manual%20and%20Artifacts/MANUAL.md) (Simplified Technical English, with screenshot)
+- [Contracts](Documentation/%F0%9F%A4%9DStandards%20and%20Protocols/CONTRACTS.md)
+- [Character](Documentation/%F0%9F%8F%9BPhilosophy/CHARACTER.md)
+- [Development ideas](Documentation/%F0%9F%92%A1Notes%20and%20Ideas/DEVELOPMENT-IDEAS.md)
